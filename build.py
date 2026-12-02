@@ -63,7 +63,7 @@ ORDER = ['candeia', 'tui-e-farinha', 'adsradar', 'quanzo', 'pneu-pro-meu-carro',
 ordered = lambda: sorted(PROJECTS, key=lambda p: ORDER.index(p['slug']))
 
 def landing():
-    stats = [('16', 'years in software'), ('1', 'US patent'), ('1', 'Linux kernel patch upstream'), (str(len(PROJECTS)), 'products shipped recently')]
+    stats = [('16', 'years in software'), ('1', 'US patent'), ('2', 'Linux kernel commits credited to me'), (str(len(PROJECTS)), 'products shipped recently')]
     hero = f'''<header class="hero wrap"><div class="eyebrow">Senior Backend Engineer · Java / Spring · Full-stack</div>
 <h1>I design and build<br><span class="grad">production systems.</span></h1>
 <p class="lead">16 years from Samsung and Lenovo R&amp;D to US clients: Spring Boot microservices, Kafka, Postgres and AWS, down to UEFI and Linux drivers when a problem needs it. Below are products I designed recently; each one opens its architecture.</p>

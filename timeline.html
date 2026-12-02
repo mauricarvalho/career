@@ -22,7 +22,7 @@
   <div class="facts">
     <div class="fact"><b>16 years</b>Samsung, Lenovo, US clients</div>
     <div class="fact"><b>US patent</b>Pre-boot diagnostics from a phone</div>
-    <div class="fact"><b>Linux upstream</b>Display-driver patch accepted</div>
+    <div class="fact"><b>Linux kernel</b>AMD display fix I proposed, merged upstream</div>
     <div class="fact"><b>Tech lead</b>Teams of up to ~10 engineers, Brazil and US</div>
   </div>
 </div></header>
@@ -74,7 +74,7 @@
         <li>Designed a fully automated test framework for Lenovo Thunderbolt docks on Ubuntu, on top of Canonical Checkbox</li>
         <li>A small Python DSL ("I want to test …"), one interface per action and swappable hardware back ends (ESP32 or Raspberry Pi), wired by dependency injection</li>
         <li>Integrated image sensors and programmable switches to check monitors, USB, Thunderbolt and HDMI automatically</li>
-        <li>Found the root cause of a 4K monitor limited to 30 Hz on a four-monitor dock: the AMD display driver chose the wrong pixel encoding. <b>My patch was accepted upstream</b>, the first display-driver fix in my department</li>
+        <li>Found the root cause of a 4K monitor limited to 30 Hz on a four-monitor dock: the AMD display driver kept RGB when the DisplayPort link had no room for it. I proposed falling back to YCbCr 4:2:2; AMD implemented it and <b>merged it upstream</b>, crediting me as <i>Suggested-by</i> in two commits</li>
         <li>Worked on site with the internal customer in Japan, twice</li>
       </ul>
     </div>
@@ -205,9 +205,10 @@
   <div class="card"><div class="head"><h3>US Patent 11,461,108</h3><span class="role">Lenovo</span></div>
     <ul><li>Pre-boot diagnostic method using wired disk-image transfers: diagnose and recover a PC from a phone, without rooting it</li>
     <li><a href="https://patents.google.com/patent/US11461108">Read the patent ↗</a></li></ul></div>
-  <div class="card"><div class="head"><h3>Linux kernel contribution</h3><span class="role">Upstream</span></div>
-    <ul><li>Fixed pixel-encoding selection in the AMD display driver: a 4K monitor on a four-monitor Thunderbolt dock was stuck at 30 Hz</li>
-    <li>Patch accepted upstream; the first display-driver fix in my department</li></ul></div>
+  <div class="card"><div class="head"><h3>Linux kernel contribution</h3><span class="role">Credited as Suggested-by</span></div>
+    <ul><li>Diagnosed why a monitor on a four-monitor Thunderbolt dock lost its mode: DisplayPort bandwidth validation failed for RGB, and the AMD driver had no fallback</li>
+    <li>Proposed the fix: use YCbCr 4:2:2, then lower depth, then 4:2:0. AMD's Mario Limonciello implemented it and it was merged upstream</li>
+    <li><a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=5e76bc677cb7c92b37d8bc66bb67a18922895be2">Set up pixel encoding for YCBCR422 ↗</a> · <a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=db291ed1732e02e79dca431838713bbf602bda1c">Add fallback path for YCBCR422 ↗</a></li></ul></div>
   <div class="card"><div class="head"><h3>Bioinformatics papers</h3><span class="role">Embrapa · 2007–08</span></div>
     <ul><li>Co-author of peer-reviewed papers on the STING protein-analysis platform: BlueStar STING, STING_RDB, Java Secondary Structure Dossier, Chameleon sequences</li></ul></div>
 </div>
