@@ -1,205 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mauri Carvalho · Senior Backend Engineer · Career timeline</title>
-<meta name="description" content="Career timeline of Mauri Carvalho, senior backend engineer: Java, Spring Boot, Kafka, AWS, full-stack React and Angular, from Samsung and Lenovo to US clients.">
-<style>
-  :root { --navy:#1F3A5F; --acc:#1F5A96; --soft:#EAF0F7; --line:#C9D6E6; --grn:#2E6B38; --grnbg:#E6F3E8; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: Arial, Helvetica, sans-serif; color:var(--navy); background:#FAFBFD; font-size:17px; line-height:1.55; }
-  a { color:var(--acc); }
-  header { background:#fff; border-bottom:2px solid var(--line); padding:28px 24px 20px; }
-  .wrap { max-width:980px; margin:0 auto; }
-  h1 { margin:0; font-size:30px; }
-  .title { font-size:19px; color:var(--acc); margin:4px 0 12px; }
-  .summary { margin:0 0 12px; max-width:820px; }
-  .links a { margin-right:16px; font-size:16px; }
-  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-top:16px; }
-  .fact { background:var(--soft); padding:10px 12px; border-left:4px solid var(--acc); font-size:15px; }
-  .fact b { display:block; font-size:18px; }
-  main { padding:24px; }
-  h2.sec { font-size:22px; margin:8px 0 18px; }
-  .tl { position:relative; padding-left:110px; }
-  .tl::before { content:""; position:absolute; left:88px; top:0; bottom:0; width:3px; background:var(--line); }
-  .item { position:relative; margin:0 0 16px; }
-  .year { position:absolute; left:-114px; width:76px; text-align:right; font-weight:bold; font-size:15px; color:var(--acc); top:12px; }
-  .dot { position:absolute; left:-29px; top:15px; width:15px; height:15px; border-radius:50%; background:#fff; border:3px solid var(--acc); }
-  .item.company .dot { background:var(--acc); }
-  .card { background:#fff; border:1px solid var(--line); border-left:5px solid var(--acc); padding:12px 18px; }
-  .item.company .card { background:var(--soft); border-left-color:var(--navy); }
-  .head { display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; }
-  .head h3 { margin:0; font-size:19px; }
-  .role { font-size:15px; color:var(--acc); }
-  .sub { font-size:15px; font-style:italic; color:var(--acc); margin:2px 0 0; }
-  .tags { margin-top:6px; }
-  .tag { display:inline-block; font-size:13px; padding:1px 8px; margin:2px 4px 2px 0; border-radius:10px; background:var(--soft); color:var(--acc); border:1px solid var(--line); }
-  ul { margin:8px 0 2px; padding-left:22px; }
-  li { margin:3px 0; }
-  .hl { background:var(--grnbg); color:var(--grn); border-left:4px solid var(--grn); padding:6px 10px; margin:8px 0 2px; font-size:15px; }
-  footer { text-align:center; font-size:14px; color:var(--acc); padding:24px; }
-  @media (max-width:640px) { .tl { padding-left:26px; } .tl::before { left:6px; } .year { position:static; text-align:left; width:auto; display:block; margin-bottom:4px; } .dot { left:-27px; } }
-</style>
-</head>
-<body>
-<header><div class="wrap">
-  <h1>Mauri Carvalho</h1>
-  <div class="title">Senior Backend Engineer · Java / Spring · Full-stack</div>
-  <p class="summary">16 years building software, more than ten of them in Java. Backend services with Spring Boot, Kafka, PostgreSQL and AWS; front ends in React, Next.js and Angular; and, when a problem needs it, down to UEFI firmware and Linux drivers. I've worked daily with teams in the US, Japan and China.</p>
-  <div class="links">
-    <a href="https://www.linkedin.com/in/mauricarvalho">LinkedIn</a>
-    <a href="https://github.com/mauricarvalho">GitHub</a>
-    <a href="https://patents.google.com/patent/US11461108">US Patent 11,461,108</a>
-  </div>
-  <div class="facts">
-    <div class="fact"><b>16 years</b>Samsung, Lenovo, US clients</div>
-    <div class="fact"><b>US patent</b>Pre-boot diagnostics from a phone</div>
-    <div class="fact"><b>Linux upstream</b>Display-driver patch accepted</div>
-    <div class="fact"><b>Tech lead</b>Teams of up to ~10 engineers, Brazil and US</div>
-  </div>
-</div></header>
-
-<main><div class="wrap">
-<h2 class="sec">Career timeline</h2>
-<div class="tl">
-
-  <div class="item company">
-    <div class="year">2026</div><div class="dot"></div>
-    <div class="card"><div class="head"><h3>AgileEngine · US client</h3><span class="role">Senior Java Developer · remote</span></div>
-      <p class="sub">Supply-chain visibility platform: tracking shipments by air, sea, rail and road, and predicting arrivals</p>
-      <div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot</span><span class="tag">Kafka</span><span class="tag">Debezium CDC</span><span class="tag">PostgreSQL / PostGIS</span><span class="tag">Elasticsearch</span><span class="tag">Hazelcast</span><span class="tag">AWS EKS</span><span class="tag">Jenkins</span><span class="tag">Ansible</span></div>
-      <ul>
-        <li>Built and maintained core Spring Boot microservices for orders, shipments and multi-modal transport, in a multi-tenant platform</li>
-        <li>Event-driven processing with Kafka; change data capture with Debezium reading the PostgreSQL log to trigger downstream steps</li>
-        <li>Geospatial queries with PostGIS; search and monitoring with Elasticsearch and Kibana; caching with Hazelcast</li>
-        <li>Deployment pipeline: Jinja templates rendered into Kubernetes manifests, Ansible across environments, Jenkins on AWS EKS</li>
-        <li>Diagnosed a data-lifecycle defect end to end: quantified it in SQL, traced six independent code paths that kept modifying completed records, and fixed it with targeted guards</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="item company">
-    <div class="year">2014–25</div><div class="dot"></div>
-    <div class="card"><div class="head"><h3>Lenovo · 11 years</h3><span class="role">Engineer → Senior → Architect → Technical Lead</span></div>
-      <p class="sub">Server management, remote support, diagnostics and device platforms, with teams in the US, Japan and China</p>
-    </div>
-  </div>
-
-  <div class="item">
-    <div class="year">Tech lead</div><div class="dot"></div>
-    <div class="card"><div class="head"><h3>Anchor · Linux dock certification</h3><span class="role">Technical lead, hands-on</span></div>
-      <div class="tags"><span class="tag">Python</span><span class="tag">Canonical Checkbox</span><span class="tag">C</span><span class="tag">Linux kernel</span><span class="tag">ESP32 / Raspberry Pi</span></div>
-      <ul>
-        <li>Designed a fully automated test framework for Lenovo Thunderbolt docks on Ubuntu, on top of Canonical Checkbox</li>
-        <li>A small Python DSL ("I want to test …"), one interface per action and swappable hardware back ends (ESP32 or Raspberry Pi), wired by dependency injection</li>
-        <li>Integrated image sensors and programmable switches to check monitors, USB, Thunderbolt and HDMI automatically</li>
-        <li>Found the root cause of a 4K monitor limited to 30 Hz on a four-monitor dock: the AMD display driver chose the wrong pixel encoding. <b>My patch was accepted upstream</b>, the first display-driver fix in my department</li>
-        <li>Worked on site with the internal customer in Japan, twice</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="item">
-    <div class="year">Tech lead</div><div class="dot"></div>
-    <div class="card"><div class="head"><h3>iLFD · wireless display dongle (Miracast)</h3><span class="role">Brought in to recover the project</span></div>
-      <div class="tags"><span class="tag">Android</span><span class="tag">Wi-Fi Direct</span><span class="tag">RTSP</span></div>
-      <ul>
-        <li>A partner team had been blocked for four months on Wi-Fi Direct device discovery</li>
-        <li>The platform APIs needed were hidden from the public SDK; I proposed and built a working approach overnight</li>
-        <li>Delivered device discovery in two weeks; recognized by Lenovo as developer of the year</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="item">
-    <div class="year">Tech lead</div><div class="dot"></div>
-    <div class="card"><div class="head"><h3>Prove + Labrador · vendor firmware publishing</h3><span class="role">Technical lead · ~10 engineers, Brazil and US</span></div>
-      <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">Control-M</span></div>
-      <ul>
-        <li>Replaced a slow, manual process for third-party vendors publishing firmware and software for Lenovo hardware</li>
-        <li>Labrador: workflow orchestration with Control-M and scripts as integration points · Prove: the Django dashboard to operate it</li>
-        <li>Led two Brazilian teams together with US developers and US management</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="item">
-    <div class="year">Architect</div><div class="dot"></div>
-    <div class="card"><div class="head"><h3>Mobile Diagnostics · US patent</h3><span class="role">Idea owner</span></div>
-      <div class="tags"><span class="tag">UEFI</span><span class="tag">C</span><span class="tag">Android Open Accessory</span><span class="tag">Flutter</span><span class="tag">Java → Node.js</span></div>
-      <ul>
-        <li>Diagnose and recover a PC from a phone, replacing the many USB tools field technicians carried</li>
-        <li>No rooting required: Android Open Accessory over USB, a UEFI driver, and our own binary protocol (opcode + arguments)</li>
-        <li>Cloud service delivering recovery images; Flutter app; backend moved from Java to Node.js</li>
-        <li><a href="https://patents.google.com/patent/US11461108">US Patent 11,461,108</a> · presented the solution to the team in China</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="item">
-    <div class="year">Architect</div><div class="dot"></div>
-    <div class="card"><div class="head"><h3>SRA · Smart Remote Assistance</h3><span class="role">Architect, then technical lead · ~7 engineers</span></div>
-      <div class="tags"><span class="tag">Java</span><span class="tag">Angular → Next.js</span><span class="tag">VMware Horizon</span><span class="tag">Babylon.js</span><span class="tag">OpenStack</span><span class="tag">Hyper-V</span></div>
-      <ul>
-        <li>Born from call-center visits: technicians lacked physical machines and software environments for every model</li>
-        <li>One web interface with a 3D model of the hardware, documentation, and virtual desktops</li>
-        <li>Evaluated OpenStack and Hyper-V, then chose VDI with VMware Horizon and App Volumes to publish model-specific apps on demand for 800+ models</li>
-        <li>CAD-to-3D pipeline (about 300 MB down to 15 MB per model) and an authoring tool so technicians build assembly animations themselves</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="item">
-    <div class="year">Senior</div><div class="dot"></div>
-    <div class="card"><div class="head"><h3>XClarity · server management</h3><span class="role">Software engineer → senior</span></div>
-      <div class="tags"><span class="tag">Java</span><span class="tag">Dojo Toolkit</span><span class="tag">IPMI / BMC</span><span class="tag">Ionic</span><span class="tag">Angular</span></div>
-      <ul>
-        <li>Backend for Lenovo's server-management product: inventory, alerts, firmware, out-of-band management through the BMC</li>
-        <li>Solved concurrency problems when several administrators or addresses managed the same server</li>
-        <li>Built the mobile app (Ionic, Cordova, Angular) talking to servers over USB tethering; worked on site in the US</li>
-        <li>Added support for partner hardware with no API by writing a parser for its text output</li>
-        <li>Also built an internal executive dashboard in React with a Java backend</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="item">
-    <div class="year">2014</div><div class="dot"></div>
-    <div class="card"><div class="head"><h3>TSC · ThinkServer Configurator</h3><span class="role">Software engineer</span></div>
-      <div class="tags"><span class="tag">Java Spring</span><span class="tag">AngularJS</span></div>
-      <ul>
-        <li>B2B tool to configure servers before purchase: memory, processors, peripherals</li>
-        <li>Developed it and owned its sustaining, working daily with US colleagues</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="item company">
-    <div class="year">2012–14</div><div class="dot"></div>
-    <div class="card"><div class="head"><h3>Samsung R&amp;D Brazil</h3><span class="role">Software engineer</span></div>
-      <div class="tags"><span class="tag">Java</span><span class="tag">JSP</span><span class="tag">C#</span><span class="tag">Razor</span><span class="tag">Android</span></div>
-      <ul>
-        <li>Printer SDK on Android that let business customers build their own printer applications</li>
-        <li>Java with JSP, and the same features in C# with Razor</li>
-        <li>One month at Samsung R&amp;D in Irvine, California</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="item company">
-    <div class="year">≤ 2012</div><div class="dot"></div>
-    <div class="card"><div class="head"><h3>Earlier</h3><span class="role">DHL · Embrapa</span></div>
-      <ul>
-        <li>DHL: production support and ERP interfaces (Oracle EBS, SAP), SQL-heavy data work</li>
-        <li>Embrapa: protein-analysis platform; co-author of peer-reviewed bioinformatics papers</li>
-        <li>B.Eng. Computer Engineering, PUC-Campinas</li>
-      </ul>
-    </div>
-  </div>
-
-</div>
-</div></main>
-<footer>Portuguese (native) · English (full professional) · Chinese (elementary)</footer>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mauri Carvalho · Projects</title><link rel="stylesheet" href="style.css"></head><body><header class="top"><div class="wrap"><h1>Mauri Carvalho</h1>
+<div class="title">Senior Backend Engineer · Java / Spring · Full-stack · 16 years</div>
+<p style="max-width:820px;margin:0 0 10px">Recent products I designed and built, from architecture to production. Click a project to see its architecture.</p>
+<div class="nav"><a class="btn primary" href="timeline.html">Career timeline</a><a class="btn" href="https://www.linkedin.com/in/mauricarvalho">LinkedIn</a><a class="btn" href="https://github.com/mauricarvalho">GitHub</a><a class="btn" href="https://patents.google.com/patent/US11461108">US Patent 11,461,108</a></div>
+</div></header><main class="wrap"><div class="credit">Architecture, product design and technical decisions by Mauri Carvalho. Implemented with AI coding assistants (Claude Code, Codex) under my direction, review and testing.</div><div class="grid"><div class="card"><h2><a href="projects/candeia.html" style="text-decoration:none">Candeia</a></h2>
+<div class="tag">AI studio that turns Bible stories and prayers into animated YouTube videos</div><span class="status">Private beta · runs a live YouTube channel daily</span>
+<a href="projects/candeia.html"><div class="shots"><figure><img src="img/candeia-landing.webp" alt="Candeia: Landing page (English)" loading="lazy"><figcaption>Landing page (English)</figcaption></figure><figure><img src="img/candeia-app.webp" alt="Candeia: Main screen: films by series" loading="lazy"><figcaption>Main screen: films by series</figcaption></figure></div></a><div class="chips"><span>Node.js</span><span>Python</span><span>Vercel</span><span>Fly.io</span><span>Neon Postgres</span><span>Cloudflare R2</span><span>GitHub Actions</span><span>ffmpeg</span><span>YouTube Data API</span><span>Claude</span><span>ElevenLabs</span><span>fal.ai</span></div>
+<a class="btn primary" href="projects/candeia.html">Architecture</a></div><div class="card"><h2><a href="projects/tui-e-farinha.html" style="text-decoration:none">Tuí &amp; Farinha</a></h2>
+<div class="tag">3D animated kids series, produced end to end with the Candeia pipeline</div><span class="status">Published on YouTube</span>
+<a href="projects/tui-e-farinha.html"><div class="shots one"><figure><img src="img/tui-channel.webp" alt="Tuí &amp; Farinha: YouTube channel" loading="lazy"><figcaption>YouTube channel</figcaption></figure></div></a><div class="chips"><span>Candeia pipeline</span><span>3D models + rigs</span><span>Fly.io render</span><span>ffmpeg</span><span>YouTube Data API</span><span>Claude</span></div>
+<a class="btn primary" href="projects/tui-e-farinha.html">Architecture</a><a class="btn" href="https://www.youtube.com/@tuiefarinha">YouTube channel</a></div><div class="card"><h2><a href="projects/quanzo.html" style="text-decoration:none">Quanzo</a></h2>
+<div class="tag">Personal finance app: what happened, what is still coming, and how much you save this month</div><span class="status">Private beta · screenshot uses fictitious data</span>
+<a href="projects/quanzo.html"><div class="shots one"><figure><img src="img/quanzo-app.webp" alt="Quanzo: Main screen (mock data)" loading="lazy"><figcaption>Main screen (mock data)</figcaption></figure></div></a><div class="chips"><span>TypeScript</span><span>React Native + Expo</span><span>Next.js</span><span>Supabase Postgres + RLS</span><span>Queue workers</span><span>Claude · GPT · Gemini</span><span>Stripe</span><span>Pluggy (Open Finance)</span><span>Vitest</span><span>PGlite</span><span>Playwright</span></div>
+<a class="btn primary" href="projects/quanzo.html">Architecture</a></div><div class="card"><h2><a href="projects/adsradar.html" style="text-decoration:none">AdsRadar</a></h2>
+<div class="tag">Google Ads analyzer that answers &quot;scale, keep or cut&quot; against your own margin</div><span class="status">Private beta · demo uses fictitious data</span>
+<a href="projects/adsradar.html"><div class="shots"><figure><img src="img/adsradar-landing.webp" alt="AdsRadar: Landing page" loading="lazy"><figcaption>Landing page</figcaption></figure><figure><img src="img/adsradar-app.webp" alt="AdsRadar: Main screen: demo dashboard" loading="lazy"><figcaption>Main screen: demo dashboard</figcaption></figure></div></a><div class="chips"><span>Next.js 14</span><span>React</span><span>NextAuth (Google)</span><span>Google Ads API</span><span>Analytics</span><span>Search Console</span><span>Vercel Blob</span><span>Pluggable LLMs</span><span>WordPress plugin</span></div>
+<a class="btn primary" href="projects/adsradar.html">Architecture</a></div><div class="card"><h2><a href="projects/pneu-pro-meu-carro.html" style="text-decoration:none">Pneu pro Meu Carro</a></h2>
+<div class="tag">Find your car’s factory tire size and the lowest price per tire in Brazil</div><span class="status">Live</span>
+<a href="projects/pneu-pro-meu-carro.html"><div class="shots"><figure><img src="img/pneu-home.webp" alt="Pneu pro Meu Carro: Home page" loading="lazy"><figcaption>Home page</figcaption></figure><figure><img src="img/pneu-car.webp" alt="Pneu pro Meu Carro: Main screen: tires for a car and year" loading="lazy"><figcaption>Main screen: tires for a car and year</figcaption></figure></div></a><div class="chips"><span>Next.js 15 (SSG)</span><span>TypeScript</span><span>Neon Postgres</span><span>Drizzle ORM</span><span>Vercel Cron</span><span>Mercado Livre API</span><span>Affiliate feeds</span></div>
+<a class="btn primary" href="projects/pneu-pro-meu-carro.html">Architecture</a><a class="btn" href="https://pneupromeucarro.com.br">pneupromeucarro.com.br</a></div><div class="card"><h2><a href="projects/rotulo-real.html" style="text-decoration:none">Rótulo Real</a></h2>
+<div class="tag">Supplement price comparator by cost per 100 g of protein, read from the label</div><span class="status">Prototype · data collection starting</span>
+<a href="projects/rotulo-real.html"><div class="shots"><figure><img src="img/rotulo-home.webp" alt="Rótulo Real: Home page" loading="lazy"><figcaption>Home page</figcaption></figure><figure><img src="img/rotulo-index.webp" alt="Rótulo Real: Monthly price index" loading="lazy"><figcaption>Monthly price index</figcaption></figure></div></a><div class="chips"><span>Next.js 15</span><span>TypeScript</span><span>Neon Postgres</span><span>Vercel Cron</span><span>Mercado Livre API (OAuth)</span></div>
+<a class="btn primary" href="projects/rotulo-real.html">Architecture</a></div></div></main>
+<footer>Mauri Carvalho · Senior Backend Engineer · <a href="https://www.linkedin.com/in/mauricarvalho">LinkedIn</a></footer></body></html>

@@ -1,0 +1,23 @@
+
+:root{--navy:#1F3A5F;--acc:#1F5A96;--soft:#EAF0F7;--line:#C9D6E6;--grn:#2E6B38;--grnbg:#E6F3E8;--amb:#7A5B00}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--navy);background:#FAFBFD;font-size:17px;line-height:1.55}
+a{color:var(--acc)}.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header.top{background:#fff;border-bottom:2px solid var(--line);padding:26px 0 20px}
+h1{margin:0;font-size:32px}.title{font-size:19px;color:var(--acc);margin:4px 0 10px}
+.nav a{margin-right:18px;font-size:16px}
+.btn{display:inline-block;padding:7px 14px;border:1px solid var(--acc);border-radius:8px;text-decoration:none;font-size:15px;margin:6px 8px 0 0}
+.btn.primary{background:var(--acc);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:22px;margin:24px 0 40px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--acc);padding:16px 18px}
+.card h2{margin:0;font-size:21px}.tag{font-size:15px;color:var(--acc);margin:2px 0 8px}
+.status{display:inline-block;font-size:13px;background:var(--soft);padding:2px 8px;border-radius:10px;margin-bottom:8px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.shots.one{grid-template-columns:1fr}
+.shots figure{margin:0}.shots img{width:100%;border:1px solid var(--line);display:block}
+.shots figcaption{font-size:13px;color:var(--acc);margin-top:3px}
+.chips span{display:inline-block;font-size:13px;padding:1px 8px;margin:2px 4px 2px 0;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:var(--acc)}
+.credit{background:var(--grnbg);color:var(--grn);border-left:4px solid var(--grn);padding:8px 12px;font-size:15px;margin:14px 0}
+.dec{background:#fff;border:1px solid var(--line);padding:10px 14px;margin:8px 0}.dec b{color:var(--acc)}
+.mermaid{background:#fff;border:1px solid var(--line);padding:16px;margin:12px 0;text-align:center}
+.video{position:relative;padding-top:56.25%;margin:12px 0}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+footer{text-align:center;font-size:14px;color:var(--acc);padding:24px}
