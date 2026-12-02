@@ -19,12 +19,12 @@ def head(title, prefix, desc):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="https://mauricarvalho.github.io/career/img/og.png"><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="{prefix}img/favicon.svg" type="image/svg+xml">
-{FONTS}<script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script><link rel="stylesheet" href="{prefix}style.css"></head><body>'''
+{FONTS}<script>(function(){{var t;try{{t=localStorage.getItem('theme')}}catch(e){{}}if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}})()</script><link rel="stylesheet" href="{prefix}style.css?v=312f70fb"></head><body>'''
 
 def nav(prefix, active):
     items = [('Projects', f'{prefix}index.html#projects'), ('Timeline', f'{prefix}timeline.html'), ('Contact', 'https://www.linkedin.com/in/mauricarvalho')]
     links = ''.join(f'<a href="{u}"{" class=on" if n == active else ""}>{n}</a>' for n, u in items)
-    return f'<nav class="bar"><div class="wrap bar-in"><a class="logo" href="{prefix}index.html"><span>MC</span>Mauri Carvalho</a><div class="links">{links}<button class="theme" id="theme" type="button" aria-label="Switch light or dark mode">◐</button></div></div></nav>'
+    return f'<nav class="bar"><div class="wrap bar-in"><a class="logo" href="{prefix}index.html"><span>MC</span>Mauri Carvalho</a><div class="links">{links}<button class="theme" id="theme" type="button" aria-label="Switch light or dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div></nav>'
 
 FOOT = '''<footer class="wrap foot"><span>© 2026 Mauri Carvalho · Senior Backend Engineer</span>
 <span><a href="https://www.linkedin.com/in/mauricarvalho">LinkedIn</a> · <a href="https://github.com/mauricarvalho">GitHub</a></span></footer>
@@ -37,10 +37,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-zoom]');
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')document.getElementById('lb').hidden=true;});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(n=>io.observe(n));
-</script><script>(function(){var b=document.getElementById('theme');if(!b)return;
-function cur(){var t=document.documentElement.dataset.theme;return t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}
-function label(){b.textContent=cur()==='dark'?'☀':'☾';b.title=cur()==='dark'?'Switch to light mode':'Switch to dark mode'}
-b.onclick=function(){var n=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}label()};label()})();</script></body></html>'''
+</script><script>(function(){var b=document.getElementById('theme');if(!b)return;var r=document.documentElement;function sync(){b.title=r.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode'}b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}sync()};sync()})();</script></body></html>'''
 
 def frame(p, f, cap, prefix, cls=''):
     src = f'{prefix}img/{f}'
@@ -112,7 +109,7 @@ def timeline():
     if 'data-restyled' in t:
         return
     a, b = t.index('<style>'), t.index('</style>') + len('</style>')
-    t = t[:a] + FONTS + '<link rel="stylesheet" href="style.css"><link rel="icon" href="img/favicon.svg" type="image/svg+xml">' + t[b:]
+    t = t[:a] + FONTS + '<link rel="stylesheet" href="style.css?v=312f70fb"><link rel="icon" href="img/favicon.svg" type="image/svg+xml">' + t[b:]
     t = t.replace('<body>', '<body class="tl-page" data-restyled>' + nav('', 'Timeline'), 1)
     open(f'{OUT}/timeline.html', 'w').write(t)
 
