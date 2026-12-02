@@ -19,7 +19,7 @@ def head(title, prefix, desc):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="https://mauricarvalho.github.io/career/img/og.png"><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="{prefix}img/favicon.svg" type="image/svg+xml">
-{FONTS}<script>(function(){{var t;try{{t=localStorage.getItem('theme')}}catch(e){{}}if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}})()</script><link rel="stylesheet" href="{prefix}style.css?v=1bdb4914"></head><body>'''
+{FONTS}<script>(function(){{var t;try{{t=localStorage.getItem('theme')}}catch(e){{}}if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}})()</script><link rel="stylesheet" href="{prefix}style.css?v=2a35dfcc"></head><body>'''
 
 def nav(prefix, active):
     items = [('Projects', f'{prefix}index.html#projects'), ('Timeline', f'{prefix}timeline.html'), ('Contact', 'https://www.linkedin.com/in/mauricarvalho')]
@@ -78,6 +78,7 @@ def project_page(p):
     live = f'<a class="btn ghost" href="{p["link"][0]}">{e(p["link"][1])} ↗</a>' if p['link'] else ''
     vid = (f'<section class="reveal"><h2>Episode 1</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{p["video"]}" title="{e(p["name"])} episode 1" allowfullscreen></iframe></div></section>'
            if p.get('video') else '')
+    extras = ''.join(f'<section class="reveal"><h2>{e(x["title"])}</h2><a class="diagram" href="{p["slug"]}-{i}.svg" data-zoom="{p["slug"]}-{i}.svg"><img src="{p["slug"]}-{i}.svg" alt="{e(x["title"])} diagram"></a><div class="prose">{"".join(f"<p>{e(t)}</p>" for t in x["text"])}</div></section>' for i, x in enumerate(p.get('extras', []), 1))
     decs = ''.join(f'<div class="dec reveal"><span class="num">{i:02d}</span><div><b>{e(k)}</b><p>{e(v)}</p></div></div>' for i, (k, v) in enumerate(p['decisions'], 1))
     shots = ''.join(frame(p, f, c, '../') for f, c in p['shots'])
     body = (head(f'{p["name"]} · architecture · Mauri Carvalho', '../', p['tagline']) + nav('../', 'Projects') +
@@ -86,7 +87,7 @@ def project_page(p):
 <main class="wrap"><p class="credit">{e(CREDIT)}</p>
 <section class="reveal"><h2>Architecture</h2><a class="diagram" href="{p["slug"]}.svg" data-zoom="{p["slug"]}.svg"><img src="{p["slug"]}.svg" alt="{e(p["name"])} architecture diagram"></a></section>
 <section class="reveal"><h2>What it does</h2><ul class="does">{"".join(f"<li>{e(x)}</li>" for x in p["summary"])}</ul></section>
-<section><h2>Key decisions</h2><div class="decs">{decs}</div></section>{vid}
+<section><h2>Key decisions</h2><div class="decs">{decs}</div></section>{extras}{vid}
 <section class="reveal"><h2>Screens</h2><div class="gallery">{shots}</div></section></main>''' + FOOT)
     open(f'{OUT}/projects/{p["slug"]}.html', 'w').write(body)
 
@@ -102,6 +103,13 @@ def diagrams():
                             '-i', f'{MMD}/{p["slug"]}.mmd', '-o', f'{OUT}/projects/{p["slug"]}.svg'], cwd=MMD, capture_output=True, text=True)
         if r.returncode:
             raise SystemExit(f'diagram {p["slug"]} failed: {r.stderr[-300:]}')
+        for i, x in enumerate(p.get('extras', []), 1):
+            n = f'{p["slug"]}-{i}'
+            open(f'{MMD}/{n}.mmd', 'w').write(x['diagram'])
+            r = subprocess.run(['npx', 'mmdc', '-p', f'{MMD}/p.json', '-c', f'{MMD}/cfg-dark.json', '-b', '#0E0F13',
+                                '-i', f'{MMD}/{n}.mmd', '-o', f'{OUT}/projects/{n}.svg'], cwd=MMD, capture_output=True, text=True)
+            if r.returncode:
+                raise SystemExit(f'diagram {n} failed: {r.stderr[-300:]}')
 
 def timeline():
     # The timeline keeps its own markup; only its <head> styling and top bar are swapped for the shared design.
@@ -109,7 +117,7 @@ def timeline():
     if 'data-restyled' in t:
         return
     a, b = t.index('<style>'), t.index('</style>') + len('</style>')
-    t = t[:a] + FONTS + '<link rel="stylesheet" href="style.css?v=1bdb4914"><link rel="icon" href="img/favicon.svg" type="image/svg+xml">' + t[b:]
+    t = t[:a] + FONTS + '<link rel="stylesheet" href="style.css?v=2a35dfcc"><link rel="icon" href="img/favicon.svg" type="image/svg+xml">' + t[b:]
     t = t.replace('<body>', '<body class="tl-page" data-restyled>' + nav('', 'Timeline'), 1)
     open(f'{OUT}/timeline.html', 'w').write(t)
 

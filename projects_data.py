@@ -37,7 +37,32 @@ PROJECTS = [
          ('Queue + worker for paid calls', 'Generation calls are slow, retried and billed; a Postgres queue makes them idempotent and lets the worker scale on its own.'),
          ('Ephemeral render machines', 'Assembling a 90-shot film peaks at ~2.5 GB of memory; a machine starts per film and is destroyed after, instead of paying for a large always-on box.'),
          ('Owner approval before public', 'Every upload goes up private; publishing is a human decision. Safety over automation.'),
-       ]),
+       ],
+       extras=[dict(
+         title='Live prayers: timed scripts, generated scenes and 3D light',
+         text=[
+           'Every day at 4 am (Brasília) a rosary goes live on the channel. It is a pre-produced film streamed as a real broadcast: a Fly machine creates the broadcast and its stream through the YouTube Live API, binds them, and ffmpeg pushes the film to YouTube ingest in real time. The broadcast starts when the picture arrives, ends with the film, and YouTube keeps the recording.',
+           'The prayer is a script, not free AI text. The app assembles it from fixed prayer blocks, assigns each line to a leader or a responder voice, and picks the mysteries by the air date, not the writing date, because the film is produced the night before. Each distinct line is recorded once with ElevenLabs and reused, so a whole prayer costs about 4k characters of voice.',
+           'The bead ring on screen is driven by the same timeline that places each recorded line in the audio: every Hail Mary in the script is a bead, so if a voice runs longer, the bead waits with it. Tests check 10 Hail Marys per mystery, the 3 of the opening and 4 full rounds in a complete rosary.',
+           'Scenes mix lipsync and generated stills: about 10 minutes of faces with lipsync, then the two people kneeling toward the altar, with the angle changing at each mystery. Only two base images are generated (front and back) and every shot is a crop of one of them with parallax, so pews, light and clothes cannot drift between shots.',
+           'Where light has to be physically right, 3D comes in. For the Our Lady vigil, the statue on the windowsill was turned into a 3D model (Meshy, image to 3D) and placed in Blender at its exact spot. Blender renders only light and shadow (the window rim light, the candle from below, the shadow that flickers with the flame), composited over the approved generated image, so the colors stay and the lighting is real.',
+         ],
+         diagram='''flowchart LR
+  air([Air date]) --> script[Prayer script builder<br/>fixed blocks · mysteries by air date<br/>leader / responder lines]
+  script --> voice[ElevenLabs<br/>each line recorded once]
+  voice --> tl[Audio timeline<br/>start time of every line]
+  script --> tl
+  tl --> beads[Bead ring overlay<br/>lights with the audio]
+  base[2 generated base images<br/>front · back] --> crops[Shots = crops + parallax]
+  crops --> lips[Lipsync<br/>first 10 min]
+  statue[Statue photo] --> meshy[Meshy<br/>image to 3D] --> blender[Blender<br/>light and shadow only]
+  blender --> comp[Composite over<br/>approved image]
+  beads --> cut[ffmpeg assembly<br/>Fly render machine]
+  lips --> cut
+  crops --> cut
+  comp --> cut
+  cut --> live[Fly at 4 am<br/>YouTube Live API + ffmpeg ingest]
+  live --> yt[(YouTube live<br/>recording kept)]''')]),
   dict(slug='tui-e-farinha', name='Tuí & Farinha', tagline='3D animated kids series, produced end to end with the Candeia pipeline',
        status='Published on YouTube', link=('https://www.youtube.com/@tuiefarinha', 'YouTube channel'),
        shots=[('tui-channel.webp', 'YouTube channel')], video='jDmC_MK0ruk',

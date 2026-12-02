@@ -113,3 +113,5 @@ h2{font-size:26px;font-weight:600;margin:56px 0 18px}
 .theme:hover{color:var(--text);border-color:var(--acc)}
 .theme svg{width:18px;height:18px}
 .theme .sun{display:none}:root[data-theme=dark] .theme .sun{display:block}:root[data-theme=dark] .theme .moon{display:none}
+
+.prose{max-width:760px;margin-top:20px}.prose p{color:var(--muted,#9AA0AE);line-height:1.65;margin:0 0 14px}
