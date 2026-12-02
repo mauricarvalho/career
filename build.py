@@ -19,12 +19,12 @@ def head(title, prefix, desc):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="https://mauricarvalho.github.io/career/img/og.png"><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="{prefix}img/favicon.svg" type="image/svg+xml">
-{FONTS}<link rel="stylesheet" href="{prefix}style.css"></head><body>'''
+{FONTS}<script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script><link rel="stylesheet" href="{prefix}style.css"></head><body>'''
 
 def nav(prefix, active):
     items = [('Projects', f'{prefix}index.html#projects'), ('Timeline', f'{prefix}timeline.html'), ('Contact', 'https://www.linkedin.com/in/mauricarvalho')]
     links = ''.join(f'<a href="{u}"{" class=on" if n == active else ""}>{n}</a>' for n, u in items)
-    return f'<nav class="bar"><div class="wrap bar-in"><a class="logo" href="{prefix}index.html"><span>MC</span>Mauri Carvalho</a><div class="links">{links}</div></div></nav>'
+    return f'<nav class="bar"><div class="wrap bar-in"><a class="logo" href="{prefix}index.html"><span>MC</span>Mauri Carvalho</a><div class="links">{links}<button class="theme" id="theme" type="button" aria-label="Switch light or dark mode">◐</button></div></div></nav>'
 
 FOOT = '''<footer class="wrap foot"><span>© 2026 Mauri Carvalho · Senior Backend Engineer</span>
 <span><a href="https://www.linkedin.com/in/mauricarvalho">LinkedIn</a> · <a href="https://github.com/mauricarvalho">GitHub</a></span></footer>
@@ -37,7 +37,10 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-zoom]');
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')document.getElementById('lb').hidden=true;});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(n=>io.observe(n));
-</script></body></html>'''
+</script><script>(function(){var b=document.getElementById('theme');if(!b)return;
+function cur(){var t=document.documentElement.dataset.theme;return t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}
+function label(){b.textContent=cur()==='dark'?'☀':'☾';b.title=cur()==='dark'?'Switch to light mode':'Switch to dark mode'}
+b.onclick=function(){var n=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}label()};label()})();</script></body></html>'''
 
 def frame(p, f, cap, prefix, cls=''):
     src = f'{prefix}img/{f}'

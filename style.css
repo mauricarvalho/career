@@ -3,11 +3,16 @@
   --text:#E6E8EE;--muted:#9AA3B2;--dim:#6B7280;--acc:#7C8CF8;--acc2:#3B82F6;--ok:#34D399;
   --grad:linear-gradient(90deg,#7C8CF8 0%,#60A5FA 45%,#34D399 100%);--glow:0 0 0 1px var(--line),0 20px 60px -20px rgba(124,140,248,.25);
   color-scheme:dark}
-@media (prefers-color-scheme:light){:root{
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){
   --bg:#FAFAFB;--bg2:#F3F4F7;--card:#FFFFFF;--card2:#F6F7FA;--line:rgba(10,12,20,.08);--line2:rgba(10,12,20,.16);
   --text:#0E1116;--muted:#4B5563;--dim:#6B7280;--acc:#4F46E5;--acc2:#2563EB;--ok:#059669;
   --grad:linear-gradient(90deg,#4F46E5 0%,#2563EB 50%,#059669 100%);--glow:0 0 0 1px var(--line),0 20px 50px -24px rgba(30,40,90,.25);
   color-scheme:light}}
+:root[data-theme=light]{
+  --bg:#FAFAFB;--bg2:#F3F4F7;--card:#FFFFFF;--card2:#F6F7FA;--line:rgba(10,12,20,.08);--line2:rgba(10,12,20,.16);
+  --text:#0E1116;--muted:#4B5563;--dim:#6B7280;--acc:#4F46E5;--acc2:#2563EB;--ok:#059669;
+  --grad:linear-gradient(90deg,#4F46E5 0%,#2563EB 50%,#059669 100%);--glow:0 0 0 1px var(--line),0 20px 50px -24px rgba(30,40,90,.25);
+  color-scheme:light}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Geist,Inter,system-ui,-apple-system,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:-20% -10% auto;height:70vh;background:radial-gradient(60% 60% at 30% 20%,rgba(124,140,248,.16),transparent 70%),radial-gradient(40% 50% at 80% 10%,rgba(52,211,153,.10),transparent 70%);pointer-events:none;z-index:-1}
@@ -108,3 +113,5 @@ h2{font-size:26px;font-weight:600;margin:56px 0 18px}
 @media(max-width:640px){.tl-page .tl{padding-left:26px}.tl-page .tl::before{left:6px}.tl-page .year{position:static;display:block;text-align:left;width:auto;margin-bottom:4px}.tl-page .dot{left:-26px}}
 .tl-page .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:10px}@media(max-width:760px){.tl-page .grid2{grid-template-columns:1fr}}
 .tl-page .intro{color:var(--muted);max-width:820px;margin:-8px 0 18px}.tl-page .more{margin:8px 0 0;font-size:14px}.tl-page .more a,.tl-page .grid2 a{color:var(--acc)}
+.theme{display:inline-grid;place-items:center;width:34px;height:34px;margin-left:18px;border-radius:9px;border:1px solid var(--line2);background:transparent;color:var(--text);cursor:pointer;font-size:16px}
+.theme:hover{border-color:var(--acc)}

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mauri Carvalho · Senior Backend Engineer · Career timeline</title>
 <meta name="description" content="Career timeline of Mauri Carvalho, senior backend engineer: Java, Spring Boot, Kafka, AWS, full-stack React and Angular, from Samsung and Lenovo to US clients.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"><script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="style.css"><link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 </head>
-<body class="tl-page" data-restyled><nav class="bar"><div class="wrap bar-in"><a class="logo" href="index.html"><span>MC</span>Mauri Carvalho</a><div class="links"><a href="index.html#projects">Projects</a><a href="timeline.html" class=on>Timeline</a><a href="https://www.linkedin.com/in/mauricarvalho">Contact</a></div></div></nav>
+<body class="tl-page" data-restyled><nav class="bar"><div class="wrap bar-in"><a class="logo" href="index.html"><span>MC</span>Mauri Carvalho</a><div class="links"><a href="index.html#projects">Projects</a><a href="timeline.html" class=on>Timeline</a><a href="https://www.linkedin.com/in/mauricarvalho">Contact</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark mode">◐</button></div></div></nav>
 <header><div class="wrap">
   <h1>Mauri Carvalho</h1>
   <div class="title">Senior Backend Engineer · Java / Spring · Full-stack</div>
@@ -214,5 +214,8 @@
 </div>
 </div></main>
 <footer>Portuguese (native) · English (full professional) · Chinese (elementary)</footer>
-</body>
+<script>(function(){var b=document.getElementById('theme');if(!b)return;
+function cur(){var t=document.documentElement.dataset.theme;return t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}
+function label(){b.textContent=cur()==='dark'?'☀':'☾';b.title=cur()==='dark'?'Switch to light mode':'Switch to dark mode'}
+b.onclick=function(){var n=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}label()};label()})();</script></body>
 </html>
