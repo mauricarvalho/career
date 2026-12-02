@@ -20,7 +20,7 @@ h2{font-size:26px;font-weight:600;margin:56px 0 18px}
 .bar{position:sticky;top:0;z-index:10;backdrop-filter:saturate(1.4) blur(12px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
 .bar-in{display:flex;align-items:center;justify-content:space-between;height:60px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600}
-.logo .mark{display:block;width:30px;height:30px;line-height:0}.logo .mark svg{display:block}
+.logo .mark{display:flex;align-items:flex-start;gap:1px;line-height:1}.logo .mark b{font-size:22px;font-weight:700;letter-spacing:-.04em;color:var(--text)}.logo .mark svg{display:block;margin-top:-2px}
 .links a{margin-left:22px;text-decoration:none;color:var(--muted);font-size:15px}.links a:hover,.links a.on{color:var(--text)}
 
 /* hero */
