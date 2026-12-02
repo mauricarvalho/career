@@ -17,6 +17,7 @@
     <a href="https://github.com/mauricarvalho">GitHub</a>
     <a href="https://patents.google.com/patent/US11461108">US Patent 11,461,108</a>
     <a href="./">Projects</a>
+    <a href="#ai">AI and research</a>
   </div>
   <div class="facts">
     <div class="fact"><b>16 years</b>Samsung, Lenovo, US clients</div>
@@ -49,6 +50,19 @@
     <div class="year">2014–25</div><div class="dot"></div>
     <div class="card"><div class="head"><h3>Lenovo · 11 years</h3><span class="role">Engineer → Senior → Architect → Technical Lead</span></div>
       <p class="sub">Server management, remote support, diagnostics and device platforms, with teams in the US, Japan and China</p>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="year">2023–25</div><div class="dot"></div>
+    <div class="card"><div class="head"><h3>AI research and internal talks</h3><span class="role">Alongside the Lenovo projects</span></div>
+      <div class="tags"><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">MCP</span><span class="tag">Local LLMs</span><span class="tag">Neural networks</span></div>
+      <ul>
+        <li>Studied AI agents early in the MCP era, in depth with LangChain and LangGraph, and built a chatbot prototype on locally hosted LLMs</li>
+        <li>Gave recurring internal talks on AI: neural networks as universal function approximators, training with loss, backpropagation and gradient descent, and agents with tool use</li>
+        <li>Proposed AI-based features to extend the Smart Remote Assistance product; designed AI-based monitor-state detection to speed up dock validation</li>
+      </ul>
+      <p class="more"><a href="#ai">More in AI and research ↓</a></p>
     </div>
   </div>
 
@@ -164,6 +178,38 @@
     </div>
   </div>
 
+</div>
+
+<h2 class="sec" id="ai">AI and agentic development</h2>
+<p class="intro">How I work with AI today: as the architect and reviewer of AI coding agents, and as an engineer who puts models inside products with guardrails. Honest scope: my production AI work is in my own products; I have not yet shipped AI agents inside an employer's product.</p>
+<div class="grid2">
+  <div class="card"><div class="head"><h3>Agentic development</h3><span class="role">2025 → now</span></div>
+    <ul><li>I build with AI coding agents (Claude Code, Codex): I define the architecture, split the work, review every change and own the tests</li>
+    <li>The six products on the <a href="index.html#projects">Projects</a> page were built this way, from design to production</li></ul></div>
+  <div class="card"><div class="head"><h3>Multi-agent workflows</h3><span class="role">Orchestration</span></div>
+    <ul><li>An autonomous scheduled agent for the video product, with a single-round lock so runs never overlap</li>
+    <li>Separate review agents check each change as architect, developer, UI designer and end user</li>
+    <li>Two coding agents working on the same 3D series, with a verdict per delivery</li></ul></div>
+  <div class="card"><div class="head"><h3>AI inside products</h3><span class="role">Production</span></div>
+    <ul><li><a href="projects/candeia.html">Candeia</a>: LLM screenplays, image, video and voice generation, AI review of every image, cost tracked per film</li>
+    <li><a href="projects/quanzo.html">Quanzo</a>: an AI gateway that holds the only keys, strips personal data and applies quotas</li>
+    <li><a href="projects/adsradar.html">AdsRadar</a>: the model only explains numbers a deterministic engine computed</li></ul></div>
+  <div class="card"><div class="head"><h3>Fundamentals I teach</h3><span class="role">Internal talks at Lenovo</span></div>
+    <ul><li>A neuron is weights × inputs + bias; activations like ReLU add the non-linearity that lets a network approximate almost any function</li>
+    <li>Training: a loss compares output and expected value; backpropagation and gradient descent adjust weights and biases</li>
+    <li>Agents: an LLM in a loop with tools, context and evaluation</li></ul></div>
+</div>
+
+<h2 class="sec" id="research">Research and publications</h2>
+<div class="grid2">
+  <div class="card"><div class="head"><h3>US Patent 11,461,108</h3><span class="role">Lenovo</span></div>
+    <ul><li>Pre-boot diagnostic method using wired disk-image transfers: diagnose and recover a PC from a phone, without rooting it</li>
+    <li><a href="https://patents.google.com/patent/US11461108">Read the patent ↗</a></li></ul></div>
+  <div class="card"><div class="head"><h3>Linux kernel contribution</h3><span class="role">Upstream</span></div>
+    <ul><li>Fixed pixel-encoding selection in the AMD display driver: a 4K monitor on a four-monitor Thunderbolt dock was stuck at 30 Hz</li>
+    <li>Patch accepted upstream; the first display-driver fix in my department</li></ul></div>
+  <div class="card"><div class="head"><h3>Bioinformatics papers</h3><span class="role">Embrapa · 2007–08</span></div>
+    <ul><li>Co-author of peer-reviewed papers on the STING protein-analysis platform: BlueStar STING, STING_RDB, Java Secondary Structure Dossier, Chameleon sequences</li></ul></div>
 </div>
 </div></main>
 <footer>Portuguese (native) · English (full professional) · Chinese (elementary)</footer>
