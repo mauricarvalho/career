@@ -7,7 +7,7 @@ CREDIT = ('Architecture, product design and technical decisions by Mauri Carvalh
 
 PROJECTS = [
   dict(slug='candeia', name='Candeia', tagline='AI studio that turns Bible stories and prayers into animated YouTube videos',
-       status='Private beta · runs a live YouTube channel daily', link=None,
+       status='Learning project · automated live channel, no customers', link=None,
        shots=[('candeia-landing.webp', 'Landing page (English)'), ('candeia-app.webp', 'Main screen: films by series')],
        stack=['Node.js', 'Python', 'Vercel', 'Fly.io', 'Neon Postgres', 'Cloudflare R2', 'GitHub Actions', 'ffmpeg', 'YouTube Data API', 'Claude', 'ElevenLabs', 'fal.ai'],
        summary=[
@@ -64,7 +64,7 @@ PROJECTS = [
   cut --> live[Fly at 4 am<br/>YouTube Live API + ffmpeg ingest]
   live --> yt[(YouTube live<br/>recording kept)]''')]),
   dict(slug='tui-e-farinha', name='Tuí & Farinha', tagline='3D animated kids series, produced end to end with the Candeia pipeline',
-       status='Published on YouTube', link=('https://www.youtube.com/@tuiefarinha', 'YouTube channel'),
+       status='Learning project · published on YouTube', link=('https://www.youtube.com/@tuiefarinha', 'YouTube channel'),
        shots=[('tui-channel.webp', 'YouTube channel')], video='jDmC_MK0ruk',
        stack=['Candeia pipeline', '3D models + rigs', 'Fly.io render', 'ffmpeg', 'YouTube Data API', 'Claude'],
        summary=[
@@ -85,7 +85,7 @@ PROJECTS = [
          ('No dialogue', 'Physical comedy travels across languages, so one episode serves every audience.'),
        ]),
   dict(slug='quanzo', name='Quanzo', tagline='Personal finance app: what happened, what is still coming, and how much you save this month',
-       status='Private beta · screenshot uses fictitious data', link=None,
+       status='Learning project · screenshot uses fictitious data', link=None,
        shots=[('quanzo-app.webp', 'Main screen (mock data)')],
        stack=['TypeScript', 'React Native + Expo', 'Next.js', 'Supabase Postgres + RLS', 'Queue workers', 'Claude · GPT · Gemini', 'Stripe', 'Pluggy (Open Finance)', 'Vitest', 'PGlite', 'Playwright'],
        summary=[
@@ -117,7 +117,7 @@ PROJECTS = [
          ('Zero-downtime by construction', 'Stateless services, versioned contracts and migrations compatible with the previous version.'),
        ]),
   dict(slug='adsradar', name='AdsRadar', tagline='Google Ads analyzer that answers "scale, keep or cut" against your own margin',
-       status='Private beta · demo uses fictitious data', link=None,
+       status='Learning project · demo uses fictitious data', link=None,
        shots=[('adsradar-landing.webp', 'Landing page'), ('adsradar-app.webp', 'Main screen: demo dashboard')],
        stack=['Next.js 14', 'React', 'NextAuth (Google)', 'Google Ads API', 'Analytics', 'Search Console', 'Vercel Blob', 'Pluggable LLMs', 'WordPress plugin'],
        summary=[
@@ -141,7 +141,7 @@ PROJECTS = [
          ('No server-side Ads account', 'Each user authorizes their own account; tokens are encrypted per user instead of one shared credential.'),
        ]),
   dict(slug='pneu-pro-meu-carro', name='Pneu pro Meu Carro', tagline='Find your car’s factory tire size and the lowest price per tire in Brazil',
-       status='Live', link=('https://pneupromeucarro.com.br', 'pneupromeucarro.com.br'),
+       status='Learning project · live site', link=('https://pneupromeucarro.com.br', 'pneupromeucarro.com.br'),
        shots=[('pneu-home.webp', 'Home page'), ('pneu-car.webp', 'Main screen: tires for a car and year')],
        stack=['Next.js 15 (SSG)', 'TypeScript', 'Neon Postgres', 'Drizzle ORM', 'Vercel Cron', 'Mercado Livre API', 'Affiliate feeds'],
        summary=[
@@ -164,7 +164,7 @@ PROJECTS = [
          ('Pluggable store adapters', 'Each store or affiliate network is an adapter that normalizes offers and filters mismatched sizes.'),
        ]),
   dict(slug='rotulo-real', name='Rótulo Real', tagline='Supplement price comparator by cost per 100 g of protein, read from the label',
-       status='Prototype · data collection starting', link=None,
+       status='Learning project · prototype', link=None,
        shots=[('rotulo-home.webp', 'Home page'), ('rotulo-index.webp', 'Monthly price index')],
        stack=['Next.js 15', 'TypeScript', 'Neon Postgres', 'Vercel Cron', 'Mercado Livre API (OAuth)'],
        summary=[

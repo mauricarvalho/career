@@ -63,14 +63,14 @@ ORDER = ['candeia', 'tui-e-farinha', 'adsradar', 'quanzo', 'pneu-pro-meu-carro',
 ordered = lambda: sorted(PROJECTS, key=lambda p: ORDER.index(p['slug']))
 
 def landing():
-    stats = [('16', 'years in software'), ('1', 'US patent'), ('2', 'Linux kernel commits credited to me'), (str(len(PROJECTS)), 'products shipped recently')]
+    stats = [('16', 'years in software'), ('1', 'US patent'), ('2', 'Linux kernel commits credited to me'), (str(len(PROJECTS)), 'learning projects built recently')]
     hero = f'''<header class="hero wrap"><div class="eyebrow">Senior Backend Engineer · Java / Spring · Full-stack</div>
 <h1>I design and build<br><span class="grad">production systems.</span></h1>
 <p class="lead">16 years from Samsung and Lenovo R&amp;D to US clients: Spring Boot microservices, Kafka, Postgres and AWS, down to UEFI and Linux drivers when a problem needs it. Below are products I designed recently; each one opens its architecture.</p>
 <div class="actions"><a class="btn" href="#projects">See projects</a><a class="btn ghost" href="timeline.html">Career timeline</a><a class="btn ghost" href="https://patents.google.com/patent/US11461108">US Patent 11,461,108 ↗</a></div>
 <div class="stats">{"".join(f'<div><b>{n}</b><span>{e(t)}</span></div>' for n, t in stats)}</div></header>'''
     body = (head('Mauri Carvalho · Projects', '', 'Senior backend engineer. Products I designed and built, with their architecture.') + nav('', 'Projects') + hero +
-            f'<main class="wrap" id="projects"><div class="sec-head"><h2>Recent projects</h2><p class="credit">{e(CREDIT)}</p></div>'
+            f'<main class="wrap" id="projects"><div class="sec-head"><h2>Learning projects</h2><p class="credit">Built on my own time to learn new stacks and AI tooling. None of them is a company or a side business.</p><p class="credit">{e(CREDIT)}</p></div>'
             f'<div class="bento">{"".join(card(p) for p in ordered())}</div></main>' + FOOT)
     open(f'{OUT}/index.html', 'w').write(body)
 
